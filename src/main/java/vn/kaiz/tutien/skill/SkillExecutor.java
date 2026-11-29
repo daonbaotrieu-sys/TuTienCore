@@ -364,7 +364,7 @@ public class SkillExecutor {
             spawnParticles(e.getLocation(), skill, 10);
         }
         // Heal caster
-        double maxHp = caster.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
+        double maxHp = caster.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
         caster.setHealth(Math.min(maxHp, caster.getHealth() + totalHeal));
     }
 
