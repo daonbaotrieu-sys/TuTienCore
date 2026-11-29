@@ -5,6 +5,7 @@ import org.bukkit.entity.*;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
+import vn.kaiz.tutien.manager.MessageManager;
 import vn.kaiz.tutien.TuTienCore;
 import vn.kaiz.tutien.weapon.WeaponSkill;
 
@@ -363,7 +364,7 @@ public class SkillExecutor {
             spawnParticles(e.getLocation(), skill, 10);
         }
         // Heal caster
-        double maxHp = caster.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
+        double maxHp = caster.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue();
         caster.setHealth(Math.min(maxHp, caster.getHealth() + totalHeal));
     }
 
