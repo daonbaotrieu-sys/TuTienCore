@@ -1,0 +1,284 @@
+# TuTienCore - Cấu hình cảnh giới
+# tier: MORTAL (Hạ), MIDDLE (Trung), UPPER (Thượng), IMMORTAL (Tiên Đạo)
+
+realms:
+  # ===== HẠ CẢNH GIỚI =====
+  LUYEN_KHI:
+    display-name: "&7Luyện Khí Kỳ"
+    tier: MORTAL
+    order: 1
+    description: "Giai đoạn hấp thu linh khí vào cơ thể. Khởi đầu của hành trình tu tiên."
+    cultivation-required: 0
+    cultivation-max: 10000
+    # Thuộc tính cộng thêm
+    attributes:
+      max-health: 0.0
+      attack-damage: 0.0
+      defense: 0.0
+      movement-speed: 0.0
+    # Điều kiện đột phá
+    breakthrough:
+      cultivation-needed: 10000
+      items-needed: []
+      realm-title: "&7Luyện Khí Kỳ"
+
+  TRUC_CO:
+    display-name: "&aTrúc Cơ Kỳ"
+    tier: MORTAL
+    order: 2
+    description: "Cải tạo kinh mạch và đan điền. Nền tảng vững chắc cho hành trình tu tiên."
+    cultivation-required: 10000
+    cultivation-max: 50000
+    attributes:
+      max-health: 4.0
+      attack-damage: 1.0
+      defense: 0.05
+      movement-speed: 0.01
+    breakthrough:
+      cultivation-needed: 50000
+      items-needed: []
+      realm-title: "&aTrúc Cơ Kỳ"
+
+  KET_DAN:
+    display-name: "&bKết Đan Kỳ"
+    tier: MORTAL
+    order: 3
+    description: "Ngưng tụ linh lực thành Kim Đan. Bước ngoặt quan trọng trong tu tiên."
+    cultivation-required: 50000
+    cultivation-max: 200000
+    attributes:
+      max-health: 10.0
+      attack-damage: 2.5
+      defense: 0.10
+      movement-speed: 0.02
+    breakthrough:
+      cultivation-needed: 200000
+      items-needed: []
+      realm-title: "&bKết Đan Kỳ"
+
+  NGUYEN_ANH:
+    display-name: "&dNguyên Anh Kỳ"
+    tier: MORTAL
+    order: 4
+    description: "Phá đan thành anh. Linh hồn rời khỏi xác phàm."
+    cultivation-required: 200000
+    cultivation-max: 800000
+    attributes:
+      max-health: 20.0
+      attack-damage: 5.0
+      defense: 0.15
+      movement-speed: 0.03
+    breakthrough:
+      cultivation-needed: 800000
+      items-needed: []
+      realm-title: "&dNguyên Anh Kỳ"
+
+  HOA_THAN:
+    display-name: "&eHóa Thần Kỳ"
+    tier: MORTAL
+    order: 5
+    description: "Thần thức hòa hợp thiên địa. Tiếp cận sức mạnh pháp tắc."
+    cultivation-required: 800000
+    cultivation-max: 3000000
+    attributes:
+      max-health: 40.0
+      attack-damage: 9.0
+      defense: 0.20
+      movement-speed: 0.04
+    breakthrough:
+      cultivation-needed: 3000000
+      items-needed: []
+      realm-title: "&eHóa Thần Kỳ"
+
+  # ===== TRUNG CẢNH GIỚI =====
+  LUYEN_HU:
+    display-name: "&6Luyện Hư Kỳ"
+    tier: MIDDLE
+    order: 6
+    description: "Luyện hóa hư không. Thần thức đạt tầm cao mới."
+    cultivation-required: 3000000
+    cultivation-max: 10000000
+    attributes:
+      max-health: 70.0
+      attack-damage: 15.0
+      defense: 0.28
+      movement-speed: 0.05
+    breakthrough:
+      cultivation-needed: 10000000
+      items-needed: []
+      realm-title: "&6Luyện Hư Kỳ"
+
+  HOP_THE:
+    display-name: "&cHợp Thể Kỳ"
+    tier: MIDDLE
+    order: 7
+    description: "Thân thể, nguyên anh và thiên địa hợp nhất. Sức mạnh vô song."
+    cultivation-required: 10000000
+    cultivation-max: 40000000
+    attributes:
+      max-health: 120.0
+      attack-damage: 25.0
+      defense: 0.38
+      movement-speed: 0.06
+    breakthrough:
+      cultivation-needed: 40000000
+      items-needed: []
+      realm-title: "&cHợp Thể Kỳ"
+
+  DAI_THUA:
+    display-name: "&4Đại Thừa Kỳ"
+    tier: MIDDLE
+    order: 8
+    description: "Đỉnh cao tu chân giới. Chuẩn bị bước vào quá trình phi thăng."
+    cultivation-required: 40000000
+    cultivation-max: 100000000
+    attributes:
+      max-health: 200.0
+      attack-damage: 40.0
+      defense: 0.50
+      movement-speed: 0.08
+    breakthrough:
+      cultivation-needed: 100000000
+      items-needed: []
+      realm-title: "&4Đại Thừa Kỳ"
+
+  # ===== THƯỢNG CẢNH GIỚI =====
+  DO_KIEP:
+    display-name: "&5&lĐộ Kiếp Kỳ"
+    tier: UPPER
+    order: 9
+    description: "Cảnh giới cuối cùng của phàm giới. Phải vượt qua Thiên Kiếp để phi thăng."
+    cultivation-required: 100000000
+    cultivation-max: 200000000
+    attributes:
+      max-health: 400.0
+      attack-damage: 70.0
+      defense: 0.65
+      movement-speed: 0.10
+    # Thiên Kiếp config
+    tribulation:
+      enabled: true
+      waves: 9
+      base-damage: 15.0
+      damage-multiplier-per-wave: 1.3
+      wave-delay-seconds: 30
+      lightning-bolts-per-wave: 3
+      success-reward-cultivation: 5000000
+      fail-penalty: NONE  # NONE, DEATH, CULTIVATION_LOSS
+    breakthrough:
+      cultivation-needed: 200000000
+      requires-tribulation: true
+      realm-title: "&5&lĐộ Kiếp Kỳ"
+
+  # ===== TIÊN ĐẠO =====
+  QUY_TIEN:
+    display-name: "&7Quỷ Tiên"
+    tier: IMMORTAL
+    order: 10
+    description: "Bước đầu vào cõi tiên. Sức mạnh vượt phàm nhân."
+    cultivation-required: 0  # Reset khi phi thăng
+    cultivation-max: 50000000
+    attributes:
+      max-health: 100.0
+      attack-damage: 20.0
+      defense: 0.20
+      movement-speed: 0.05
+    breakthrough:
+      cultivation-needed: 50000000
+      realm-title: "&7Quỷ Tiên"
+
+  DIA_TIEN:
+    display-name: "&aDịa Tiên"
+    tier: IMMORTAL
+    order: 11
+    description: "Tiên nhân cõi đất. Sức mạnh đáng kể."
+    cultivation-required: 50000000
+    cultivation-max: 150000000
+    attributes:
+      max-health: 200.0
+      attack-damage: 35.0
+      defense: 0.30
+      movement-speed: 0.07
+    breakthrough:
+      cultivation-needed: 150000000
+      realm-title: "&aDịa Tiên"
+
+  NHAN_TIEN:
+    display-name: "&bNhân Tiên"
+    tier: IMMORTAL
+    order: 12
+    description: "Tiên nhân ở cõi người. Trí tuệ vượt bậc."
+    cultivation-required: 150000000
+    cultivation-max: 400000000
+    attributes:
+      max-health: 350.0
+      attack-damage: 55.0
+      defense: 0.40
+      movement-speed: 0.09
+    breakthrough:
+      cultivation-needed: 400000000
+      realm-title: "&bNhân Tiên"
+
+  THAN_TIEN:
+    display-name: "&eThần Tiên"
+    tier: IMMORTAL
+    order: 13
+    description: "Tiên thần quyền năng. Sức mạnh rùng trời."
+    cultivation-required: 400000000
+    cultivation-max: 1000000000
+    attributes:
+      max-health: 600.0
+      attack-damage: 85.0
+      defense: 0.52
+      movement-speed: 0.11
+    breakthrough:
+      cultivation-needed: 1000000000
+      realm-title: "&eThần Tiên"
+
+  THIEN_TIEN:
+    display-name: "&6Thiên Tiên"
+    tier: IMMORTAL
+    order: 14
+    description: "Tiên nhân cõi trời. Khống chế thiên địa."
+    cultivation-required: 1000000000
+    cultivation-max: 2500000000
+    attributes:
+      max-health: 1000.0
+      attack-damage: 130.0
+      defense: 0.65
+      movement-speed: 0.13
+    breakthrough:
+      cultivation-needed: 2500000000
+      realm-title: "&6Thiên Tiên"
+
+  DAI_LA_KIM_TIEN:
+    display-name: "&c&lĐại La Kim Tiên"
+    tier: IMMORTAL
+    order: 15
+    description: "Đỉnh cao của tiên đạo. Vô địch trong cõi tiên."
+    cultivation-required: 2500000000
+    cultivation-max: 6000000000
+    attributes:
+      max-health: 1800.0
+      attack-damage: 200.0
+      defense: 0.78
+      movement-speed: 0.15
+    breakthrough:
+      cultivation-needed: 6000000000
+      realm-title: "&c&lĐại La Kim Tiên"
+
+  DAI_LA_CHAN_TIEN:
+    display-name: "&4&lĐại La Chân Tiên"
+    tier: IMMORTAL
+    order: 16
+    description: "Chân tiên tối thượng. Siêu việt mọi giới hạn."
+    cultivation-required: 6000000000
+    cultivation-max: -1  # -1 = không giới hạn (đỉnh)
+    attributes:
+      max-health: 3000.0
+      attack-damage: 350.0
+      defense: 0.90
+      movement-speed: 0.18
+    breakthrough:
+      cultivation-needed: -1  # Cảnh giới cuối
+      realm-title: "&4&lĐại La Chân Tiên"

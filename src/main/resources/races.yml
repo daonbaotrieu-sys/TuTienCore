@@ -1,0 +1,315 @@
+# TuTienCore - Cấu hình 8 Tộc
+
+races:
+  NHAN_TOC:
+    display-name: "&fNhân Tộc"
+    color: "WHITE"
+    icon: PLAYER_HEAD
+    description:
+      - "&7Nguồn gốc: Phàm nhân tu tiên"
+      - "&7Cân bằng, linh hoạt, dễ tu luyện"
+      - "&7Thích nghi với mọi phong cách chiến đấu"
+    attributes:
+      max-health: 0.0
+      attack-damage: 0.0
+      defense: 0.0
+      movement-speed: 0.0
+      crit-chance: 0.05
+      crit-damage: 0.50
+      mana-regen: 1.0
+      cooldown-reduction: 0.05
+    passive:
+      id: NHAN_TOC_PASSIVE
+      name: "Thiên Phú Linh Căn"
+      description: "Tu vi nhận được tăng 15%. Có thể học mọi nguyên tố."
+      cultivation-bonus: 0.15
+    active-skill: null
+    advantages:
+      - "Tu vi nhận được +15%"
+      - "Không có điểm yếu nguyên tố"
+      - "Hồi chiêu kỹ năng giảm 5%"
+    disadvantages:
+      - "Không có thuộc tính đặc biệt"
+      - "Yếu hơn các tộc chuyên biệt trong vai trò của chúng"
+    unlock-condition: "Mặc định - tất cả người chơi"
+
+  LONG_TOC:
+    display-name: "&c&lLong Tộc"
+    color: "RED"
+    icon: DRAGON_EGG
+    description:
+      - "&7Nguồn gốc: Huyết mạch Rồng Thần"
+      - "&7Thể chất cường tráng, sức tấn công phi thường"
+      - "&7Vương giả của bầu trời"
+    attributes:
+      max-health: 10.0
+      attack-damage: 3.0
+      defense: 0.10
+      movement-speed: -0.01
+      crit-chance: 0.08
+      crit-damage: 0.80
+      mana-regen: 0.8
+      cooldown-reduction: 0.0
+    passive:
+      id: LONG_TOC_PASSIVE
+      name: "Long Huyết Trác Thế"
+      description: "Sát thương vật lý tăng 20%. Khi máu dưới 30%, nhận thêm 10% giảm sát thương."
+      damage-bonus: 0.20
+      low-hp-defense: 0.10
+      low-hp-threshold: 0.30
+    active-skill:
+      id: LONG_TOC_ROAR
+      name: "Long Hống"
+      description: "Rít lên tiếng rống rồng, làm chậm và sợ hãi kẻ thù xung quanh 8 block."
+      cooldown: 60
+      radius: 8.0
+      slow-duration: 3
+      fear-duration: 2
+    advantages:
+      - "Máu +10 tim, sát thương +3"
+      - "Khi máu thấp nhận ít sát thương hơn"
+      - "Kỹ năng Long Hống áp chế kẻ thù"
+    disadvantages:
+      - "Tốc độ di chuyển giảm nhẹ"
+      - "Tu vi nhận được không có bonus"
+    unlock-condition: "Mặc định"
+
+  HO_TOC:
+    display-name: "&6Hồ Tộc"
+    color: "GOLD"
+    icon: FOX_SPAWN_EGG
+    description:
+      - "&7Nguồn gốc: Huyết mạch Linh Hồ"
+      - "&7Nhanh nhẹn, khéo léo, khó bị bắt"
+      - "&7Vua của sự linh hoạt"
+    attributes:
+      max-health: -4.0
+      attack-damage: 1.0
+      defense: -0.05
+      movement-speed: 0.04
+      crit-chance: 0.15
+      crit-damage: 0.60
+      mana-regen: 1.2
+      cooldown-reduction: 0.08
+    passive:
+      id: HO_TOC_PASSIVE
+      name: "Linh Hồ Trảo Pháp"
+      description: "Tỷ lệ né tránh 15%. Mỗi đòn né thành công hồi 2% máu tối đa."
+      dodge-chance: 0.15
+      dodge-heal: 0.02
+    active-skill:
+      id: HO_TOC_BLINK
+      name: "Linh Hồ Trốn Thoát"
+      description: "Dịch chuyển tức thời về phía nhìn 8 block. Thêm tàng hình 1.5 giây."
+      cooldown: 25
+      distance: 8.0
+      invisibility-duration: 30  # ticks
+    advantages:
+      - "Tốc độ di chuyển rất cao"
+      - "Chí mạng 15%, hồi chiêu giảm 8%"
+      - "Kỹ năng Blink cực kỳ linh hoạt"
+    disadvantages:
+      - "Máu thấp hơn, giáp thấp hơn"
+      - "Cần chơi thủ, không thể tanking"
+    unlock-condition: "Mặc định"
+
+  MA_TOC:
+    display-name: "&5Ma Tộc"
+    color: "PURPLE"
+    icon: WITHER_SKELETON_SKULL
+    description:
+      - "&7Nguồn gốc: Mảnh vỡ Ma Đạo cổ đại"
+      - "&7Sức mạnh chiến đấu và khả năng áp chế tối thượng"
+      - "&7Nhuốm đen thiên địa"
+    attributes:
+      max-health: 6.0
+      attack-damage: 2.5
+      defense: 0.08
+      movement-speed: 0.01
+      crit-chance: 0.10
+      crit-damage: 0.70
+      mana-regen: 0.6
+      cooldown-reduction: 0.0
+    passive:
+      id: MA_TOC_PASSIVE
+      name: "Ma Khí Thực Hồn"
+      description: "Mỗi đòn đánh hút 3% sát thương gây ra thành máu. Miễn nhiễm hồi phục của kẻ thù."
+      lifesteal: 0.03
+    active-skill:
+      id: MA_TOC_DOMAIN
+      name: "Ma Vực"
+      description: "Tạo vùng ma khí bán kính 6 block trong 5 giây, gây 2 sát thương/giây và làm chậm 20%."
+      cooldown: 45
+      radius: 6.0
+      duration: 100  # ticks
+      damage-per-tick: 1.0  # mỗi 10 ticks
+      slow-amplifier: 1
+    advantages:
+      - "Hút máu từ mỗi đòn đánh"
+      - "Kỹ năng Ma Vực kiểm soát khu vực"
+      - "Máu và sát thương khá cao"
+    disadvantages:
+      - "Hồi mana chậm"
+      - "Yếu trước Linh Tộc"
+    unlock-condition: "Mặc định"
+
+  LINH_TOC:
+    display-name: "&b&lLinh Tộc"
+    color: "AQUA"
+    icon: AMETHYST_SHARD
+    description:
+      - "&7Nguồn gốc: Tinh hoa linh khí thiên địa"
+      - "&7Hấp thu và điều khiển linh khí tuyệt đỉnh"
+      - "&7Hiền giả của tu tiên giới"
+    attributes:
+      max-health: -2.0
+      attack-damage: -0.5
+      defense: 0.05
+      movement-speed: 0.0
+      crit-chance: 0.05
+      crit-damage: 0.40
+      mana-regen: 2.5
+      cooldown-reduction: 0.12
+    passive:
+      id: LINH_TOC_PASSIVE
+      name: "Linh Khí Cộng Minh"
+      description: "Tu vi nhận được tăng 25%. Kỹ năng nguyên tố tăng sát thương 15%."
+      cultivation-bonus: 0.25
+      element-skill-bonus: 0.15
+    active-skill:
+      id: LINH_TOC_ABSORB
+      name: "Hấp Thu Linh Khí"
+      description: "Hấp thu linh khí xung quanh, nhận ngay 500 tu vi và hồi 20% máu tối đa."
+      cooldown: 90
+      cultivation-gain: 500
+      heal-percent: 0.20
+    advantages:
+      - "Tu vi +25%, hồi chiêu giảm 12%"
+      - "Kỹ năng nguyên tố mạnh hơn 15%"
+      - "Hồi mana nhanh nhất"
+    disadvantages:
+      - "Tấn công và máu thấp"
+      - "Phụ thuộc vào kỹ năng"
+    unlock-condition: "Mặc định"
+
+  KIEM_TOC:
+    display-name: "&7&lKiếm Tộc"
+    color: "GRAY"
+    icon: IRON_SWORD
+    description:
+      - "&7Nguồn gốc: Kiếm tiên cổ đại"
+      - "&7Sát thương kiếm và kỹ năng kiếm pháp đỉnh cao"
+      - "&7Một kiếm phân âm dương"
+    attributes:
+      max-health: 0.0
+      attack-damage: 2.0
+      defense: 0.0
+      movement-speed: 0.02
+      crit-chance: 0.12
+      crit-damage: 1.00
+      mana-regen: 1.0
+      cooldown-reduction: 0.10
+    passive:
+      id: KIEM_TOC_PASSIVE
+      name: "Kiếm Tâm Thông Minh"
+      description: "Chí mạng gây thêm 100% sát thương. Mỗi 5 đòn đánh, đòn thứ 5 chắc chắn chí mạng."
+      crit-damage-bonus: 1.00
+      guaranteed-crit-every: 5
+    active-skill:
+      id: KIEM_TOC_FLURRY
+      name: "Vạn Kiếm Quy Tông"
+      description: "Tung ra 5 kiếm khí trong 1 giây, mỗi kiếm khí gây 150% sát thương vật lý."
+      cooldown: 30
+      projectile-count: 5
+      damage-multiplier: 1.5
+    advantages:
+      - "Chí mạng cực kỳ cao"
+      - "Đòn thứ 5 luôn chí mạng"
+      - "Kỹ năng bùng nổ sát thương"
+    disadvantages:
+      - "Không có phòng thủ đặc biệt"
+      - "Phụ thuộc vào kiếm để hiệu quả nhất"
+    unlock-condition: "Mặc định"
+
+  THACH_TOC:
+    display-name: "&8Thạch Tộc"
+    color: "DARK_GRAY"
+    icon: STONE
+    description:
+      - "&7Nguồn gốc: Tinh hoa đá thiêng ngàn năm"
+      - "&7Phòng thủ và sức chống chịu tuyệt đỉnh"
+      - "&7Núi không thể lay chuyển"
+    attributes:
+      max-health: 20.0
+      attack-damage: -1.0
+      defense: 0.20
+      movement-speed: -0.03
+      crit-chance: 0.03
+      crit-damage: 0.30
+      mana-regen: 0.7
+      cooldown-reduction: 0.0
+    passive:
+      id: THACH_TOC_PASSIVE
+      name: "Thạch Phu Bất Phá"
+      description: "Giảm mọi sát thương nhận vào thêm 20%. Khi bị tấn công, có 10% phản sát thương."
+      damage-reduction: 0.20
+      thorns-chance: 0.10
+      thorns-multiplier: 0.5
+    active-skill:
+      id: THACH_TOC_FORTRESS
+      name: "Thạch Trận Phòng Thủ"
+      description: "Tạo khiên đá trong 8 giây, hấp thụ 50% sát thương nhận vào (tối đa 100 HP)."
+      cooldown: 60
+      duration: 160  # ticks
+      absorb-percent: 0.50
+      max-absorb: 100.0
+    advantages:
+      - "Máu +20 tim, giảm sát thương 20%"
+      - "Phản sát thương khi bị tấn công"
+      - "Bền bỉ nhất trong mọi tộc"
+    disadvantages:
+      - "Tốc độ chậm nhất"
+      - "Tấn công thấp"
+    unlock-condition: "Mặc định"
+
+  THIEN_TOC:
+    display-name: "&e&lThiên Tộc"
+    color: "YELLOW"
+    icon: NETHER_STAR
+    description:
+      - "&7Nguồn gốc: Hậu duệ của Thiên Thần"
+      - "&7Khả năng hỗ trợ và sức mạnh linh lực vô song"
+      - "&7Ánh sáng của thiên giới"
+    attributes:
+      max-health: 4.0
+      attack-damage: 0.0
+      defense: 0.08
+      movement-speed: 0.02
+      crit-chance: 0.06
+      crit-damage: 0.50
+      mana-regen: 2.0
+      cooldown-reduction: 0.15
+    passive:
+      id: THIEN_TOC_PASSIVE
+      name: "Thiên Ân Phổ Chiếu"
+      description: "Liên tục hồi 1% máu/5 giây. Buff từ nguyên tố tăng hiệu quả thêm 20%."
+      regen-percent: 0.01
+      regen-interval: 100  # ticks
+      buff-bonus: 0.20
+    active-skill:
+      id: THIEN_TOC_BLESSING
+      name: "Thiên Phước Hộ Thể"
+      description: "Nhận tốc độ, sức mạnh và hồi phục trong 10 giây. Hồi ngay 15% máu."
+      cooldown: 50
+      duration: 200  # ticks
+      heal-percent: 0.15
+      speed-amplifier: 1
+      strength-amplifier: 0
+    advantages:
+      - "Hồi chiêu kỹ năng thấp nhất (15%)"
+      - "Hồi máu tự động liên tục"
+      - "Buff nguyên tố mạnh hơn 20%"
+    disadvantages:
+      - "Tấn công trung bình"
+      - "Phụ thuộc vào kỹ năng để chiến đấu hiệu quả"
+    unlock-condition: "Mặc định"

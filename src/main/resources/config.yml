@@ -1,0 +1,51 @@
+# TuTienCore - Cấu hình chung
+version: 1.0.0
+
+# Database
+database:
+  type: sqlite  # sqlite hoặc mysql
+  sqlite:
+    file: tutien.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: tutiencore
+    username: root
+    password: password
+    pool-size: 5
+
+# Hệ thống tu luyện
+cultivation:
+  # Giây giữa mỗi lần nhận tu vi khi đứng yên tu luyện
+  tick-interval: 20
+  # Tu vi mỗi tick khi tu luyện thủ công
+  base-gain-per-tick: 1
+  # Giới hạn tu luyện tự động (tu vi/phút) - chống farm
+  auto-farm-limit: 60
+  # Hồi chiêu đột phá (giây)
+  breakthrough-cooldown: 300
+
+# Hiệu ứng
+effects:
+  particles: true
+  sounds: true
+  titles: true
+  bossbar: true
+
+# PVP
+pvp:
+  skill-damage-to-players: true
+  skill-damage-to-mobs: true
+  # World không được dùng skill
+  disabled-worlds:
+    - world_lobby
+
+# Bật/tắt tương tác nguyên tố
+elements:
+  counter-system: true
+
+# Lưu tự động (giây)
+auto-save-interval: 300
+
+# Prefix tin nhắn
+prefix: "&8[&b&lTuTiên&8] &r"

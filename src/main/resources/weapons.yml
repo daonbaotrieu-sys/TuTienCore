@@ -1,0 +1,368 @@
+# TuTienCore - Cấu hình 10 Vũ Khí Tu Tiên
+# activation: RIGHT_CLICK, SHIFT_RIGHT_CLICK, LEFT_CLICK
+
+weapons:
+  thanh_van_kiem:
+    display-name: "&b&lThanh Vân Kiếm"
+    material: DIAMOND_SWORD
+    rarity: LINH_PHAM
+    lore:
+      - "&7Nguồn gốc: Đúc từ kim loại trên đỉnh Thanh Vân Phong"
+      - "&7Kiếm khí sắc bén như ánh trăng soi"
+      - ""
+      - "&bKỹ Năng: &fKiếm Khí Chung Thiên"
+      - "&7Phóng kiếm khí mạnh về phía trước 25 block"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &b&lLinh Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 7.0
+    attributes:
+      attack-speed: 0.0
+      attack-damage: 2.0
+    realm-required: TRUC_CO
+    skill:
+      id: KIEM_KHI_CHUNG_THIEN
+      name: "Kiếm Khí Chung Thiên"
+      damage: 18.0
+      range: 25.0
+      width: 0.5
+      piercing: false
+      cooldown: 8
+      activation: RIGHT_CLICK
+      particle: CRIT
+      sound: ENTITY_PLAYER_ATTACK_SWEEP
+
+  hoa_hoa_dao:
+    display-name: "&c&lHỏa Hoa Đao"
+    material: GOLDEN_SWORD
+    rarity: HUYEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Đúc từ lõi Hỏa Tinh Thạch"
+      - "&7Lửa thiêu không tắt, khói cuộn trùng thiên"
+      - ""
+      - "&cKỹ Năng: &fHỏa Trảm"
+      - "&7Vung đao tạo đường chém lửa rộng"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &d&lHuyền Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 9.0
+    attributes:
+      attack-damage: 3.0
+      attack-speed: -0.2
+    realm-required: KET_DAN
+    skill:
+      id: HOA_TRAM
+      name: "Hỏa Trảm"
+      damage: 25.0
+      arc-width: 5.0
+      arc-range: 8.0
+      burn-duration: 100
+      cooldown: 10
+      activation: RIGHT_CLICK
+      particle: FLAME
+      sound: ENTITY_BLAZE_SHOOT
+
+  loi_tich_thuong:
+    display-name: "&e&lLôi Tích Thương"
+    material: IRON_SWORD
+    rarity: HUYEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Luyện từ Thiên Lôi Thạch Tinh"
+      - "&7Sét đánh liên hoàn, kẻ thù kinh hoàng"
+      - ""
+      - "&eKỹ Năng: &fLôi Đình Liên Kích"
+      - "&7Phóng sét đánh chuỗi lên 3 mục tiêu"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &d&lHuyền Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 8.0
+    attributes:
+      attack-damage: 2.5
+      attack-speed: 0.5
+    realm-required: KET_DAN
+    skill:
+      id: LOI_DINH_LIEN_KICH
+      name: "Lôi Đình Liên Kích"
+      damage: 22.0
+      chain-targets: 3
+      chain-range: 8.0
+      damage-falloff: 0.7
+      cooldown: 12
+      activation: RIGHT_CLICK
+      particle: ELECTRIC_SPARK
+      sound: ENTITY_LIGHTNING_BOLT_IMPACT
+
+  thuy_nguyet_kiem:
+    display-name: "&3&lThủy Nguyệt Kiếm"
+    material: DIAMOND_SWORD
+    rarity: DIA_PHAM
+    lore:
+      - "&7Nguồn gốc: Đúc từ Hàn Băng Tinh Thạch dưới đáy biển"
+      - "&7Lạnh như trăng soi mặt nước đêm thu"
+      - ""
+      - "&3Kỹ Năng: &fThủy Nguyệt Trảm"
+      - "&7Phóng lưỡi kiếm băng tỏa rộng, làm chậm mục tiêu"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &6&lĐịa Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 11.0
+    attributes:
+      attack-damage: 4.0
+      attack-speed: -0.1
+    realm-required: NGUYEN_ANH
+    skill:
+      id: THUY_NGUYET_TRAM
+      name: "Thủy Nguyệt Trảm"
+      damage: 30.0
+      wave-width: 6.0
+      wave-range: 20.0
+      slow-duration: 80
+      slow-amplifier: 2
+      cooldown: 14
+      activation: RIGHT_CLICK
+      particle: DRIPPING_WATER
+      sound: BLOCK_WATER_AMBIENT
+
+  dia_chan_truy:
+    display-name: "&6&lĐịa Chấn Chùy"
+    material: IRON_AXE
+    rarity: DIA_PHAM
+    lore:
+      - "&7Nguồn gốc: Lõi núi lửa cổ đại"
+      - "&7Một đập, núi tan, đất trời rung chuyển"
+      - ""
+      - "&6Kỹ Năng: &fĐịa Chấn Hồng Ba"
+      - "&7Giậm đất tạo sóng chấn động xung quanh"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &6&lĐịa Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 13.0
+    attributes:
+      attack-damage: 5.0
+      attack-speed: -1.0
+    realm-required: NGUYEN_ANH
+    skill:
+      id: DIA_CHAN_HONG_BA
+      name: "Địa Chấn Hồng Ba"
+      damage: 35.0
+      radius: 7.0
+      knockback: 3.0
+      stun-duration: 40
+      cooldown: 15
+      activation: SHIFT_RIGHT_CLICK
+      particle: BLOCK_CRACK
+      particle-block: DIRT
+      sound: ENTITY_RAVAGER_ROAR
+
+  song_long_kiem:
+    display-name: "&d&lSong Long Kiếm"
+    material: NETHERITE_SWORD
+    rarity: THIEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Hai thanh kiếm của đôi rồng thần"
+      - "&7Âm dương tương hợp, kiếm song vô địch"
+      - ""
+      - "&dKỹ Năng 1: &fLong Song Trảm"
+      - "&7Tung hai đường kiếm khí đan chéo"
+      - "&dKỹ Năng 2: &fSong Long Triệu Hoán"
+      - "&7Triệu hồi đôi rồng kiếm bảo vệ 5 giây"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &5&lThiên Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 15.0
+    attributes:
+      attack-damage: 6.0
+      attack-speed: 0.0
+    realm-required: HOA_THAN
+    skills:
+      - id: LONG_SONG_TRAM
+        name: "Long Song Trảm"
+        damage: 45.0
+        projectiles: 2
+        spread-angle: 20.0
+        range: 20.0
+        cooldown: 10
+        activation: RIGHT_CLICK
+        particle: DRAGON_BREATH
+        sound: ENTITY_ENDER_DRAGON_FLAP
+      - id: SONG_LONG_TRIEU_HOAN
+        name: "Song Long Triệu Hoán"
+        aura-damage: 8.0
+        aura-radius: 4.0
+        duration: 100
+        cooldown: 25
+        activation: SHIFT_RIGHT_CLICK
+        particle: ENCHANT
+        sound: ENTITY_ENDER_DRAGON_GROWL
+
+  thien_long_cung:
+    display-name: "&5&lThiên Long Cung"
+    material: BOW
+    rarity: THIEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Cung làm từ gân rồng thiên đình"
+      - "&7Một mũi tên xuyên thiên địa vạn dặm"
+      - ""
+      - "&5Kỹ Năng: &fThiên Tiễn Vũ"
+      - "&7Phóng loạt 7 mũi tên thiêng từ trên cao"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &5&lThiên Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 12.0
+    attributes:
+      attack-damage: 4.0
+    realm-required: LUYEN_HU
+    skill:
+      id: THIEN_TIEN_VU
+      name: "Thiên Tiễn Vũ"
+      damage: 20.0
+      arrow-count: 7
+      spread-radius: 4.0
+      height: 15.0
+      cooldown: 18
+      activation: SHIFT_RIGHT_CLICK
+      particle: CRIT_MAGIC
+      sound: ENTITY_ARROW_SHOOT
+
+  van_ma_truong:
+    display-name: "&8&lVạn Ma Trượng"
+    material: STICK
+    rarity: THIEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Trượng hấp thu vạn ma hồn"
+      - "&7Hồn ma vô số, trượng pháp vô biên"
+      - ""
+      - "&8Kỹ Năng 1: &fMa Hồn Phân Thân"
+      - "&7Triệu hồi 3 bóng ma chiến đấu trong 10 giây"
+      - "&8Kỹ Năng 2: &fVạn Ma Quy Thể"
+      - "&7Hút máu tất cả thực thể trong 10 block"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &5&lThiên Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 10.0
+    attributes:
+      attack-damage: 3.0
+      attack-speed: 0.5
+    realm-required: LUYEN_HU
+    skills:
+      - id: MA_HON_PHAN_THAN
+        name: "Ma Hồn Phân Thân"
+        shadow-count: 3
+        shadow-damage: 5.0
+        shadow-duration: 200
+        cooldown: 30
+        activation: RIGHT_CLICK
+        particle: WITCH
+        sound: ENTITY_WITCH_AMBIENT
+      - id: VAN_MA_QUY_THE
+        name: "Vạn Ma Quy Thể"
+        drain-radius: 10.0
+        drain-damage: 12.0
+        lifesteal-percent: 1.0
+        cooldown: 20
+        activation: SHIFT_RIGHT_CLICK
+        particle: SOUL
+        sound: ENTITY_WITHER_AMBIENT
+
+  tien_phap_truy:
+    display-name: "&6&lTiên Pháp Chùy"
+    material: GOLDEN_AXE
+    rarity: THIEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Pháp bảo của Tiên Nhân cổ đại"
+      - "&7Một chùy xuống, pháp lực vô biên"
+      - ""
+      - "&6Kỹ Năng: &fTiên Pháp Áp Chế"
+      - "&7Triệu hồi năng lượng tiên pháp đè xuống khu vực"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &5&lThiên Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 18.0
+    attributes:
+      attack-damage: 7.0
+      attack-speed: -1.5
+    realm-required: HOP_THE
+    skill:
+      id: TIEN_PHAP_AP_CHE
+      name: "Tiên Pháp Áp Chế"
+      damage: 60.0
+      radius: 6.0
+      gravity-duration: 60  # ticks kẻ thù bị giữ
+      cooldown: 20
+      activation: SHIFT_RIGHT_CLICK
+      particle: TOTEM_OF_UNDYING
+      sound: ENTITY_ELDER_GUARDIAN_CURSE
+
+  kiet_the_than_kiem:
+    display-name: "&4&lKiệt Thế Thần Kiếm"
+    material: NETHERITE_SWORD
+    rarity: THIEN_PHAM
+    lore:
+      - "&7Nguồn gốc: Vũ khí của Đại La Kim Tiên thời cổ"
+      - "&7Một kiếm phân âm dương, một kiếm định càn khôn"
+      - ""
+      - "&4Kỹ Năng 1: &fThiên Địa Nhất Kiếm"
+      - "&7Phóng kiếm khí tối thượng xuyên qua vạn vật"
+      - "&4Kỹ Năng 2: &fKiệt Thế Chém"
+      - "&7Huy động toàn bộ linh lực, chém một đòn hủy diệt"
+      - "&7Sát thương: &c{damage} &7| Cooldown: &e{cooldown}s"
+      - ""
+      - "&eĐộ Hiếm: &5&lThiên Phẩm"
+      - "&eYêu Cầu: &7{realm_required}"
+    base-damage: 20.0
+    attributes:
+      attack-damage: 9.0
+      attack-speed: -0.5
+    realm-required: DAI_THUA
+    skills:
+      - id: THIEN_DIA_NHAT_KIEM
+        name: "Thiên Địa Nhất Kiếm"
+        damage: 80.0
+        range: 30.0
+        width: 1.5
+        piercing: true
+        cooldown: 15
+        activation: RIGHT_CLICK
+        particle: ENCHANTED_HIT
+        sound: ENTITY_ENDER_DRAGON_FLAP
+      - id: KIET_THE_CHEM
+        name: "Kiệt Thế Chém"
+        damage: 200.0
+        aoe-radius: 10.0
+        cost-hp-percent: 0.20  # Tiêu tốn 20% máu hiện tại
+        cooldown: 60
+        activation: SHIFT_RIGHT_CLICK
+        particle: EXPLOSION_EMITTER
+        sound: ENTITY_GENERIC_EXPLODE
+
+# Độ hiếm - màu và thứ tự
+rarities:
+  PHAM_PHAM:
+    display-name: "&7Phàm Phẩm"
+    color: GRAY
+    order: 1
+  LINH_PHAM:
+    display-name: "&aLinh Phẩm"
+    color: GREEN
+    order: 2
+  HUYEN_PHAM:
+    display-name: "&dHuyền Phẩm"
+    color: LIGHT_PURPLE
+    order: 3
+  DIA_PHAM:
+    display-name: "&6Địa Phẩm"
+    color: GOLD
+    order: 4
+  THIEN_PHAM:
+    display-name: "&5&lThiên Phẩm"
+    color: DARK_PURPLE
+    order: 5

@@ -1,0 +1,128 @@
+# TuTienCore - Cấu hình 4 Nguyên Tố
+
+# Hệ thống khắc chế: Hỏa > Thổ > Thủy > Hỏa; Sét không có khắc chế nhưng bị Thổ giảm
+counter-chart:
+  HOA: THO      # Hỏa khắc Thổ
+  THO: THUY     # Thổ khắc Thủy
+  THUY: HOA     # Thủy khắc Hỏa
+  SET: null     # Sét không khắc ai
+counter-bonus: 0.20   # Bonus sát thương khi khắc chế
+counter-reduction: 0.15  # Giảm sát thương khi bị khắc chế
+
+elements:
+  THUY:
+    display-name: "&bThủy"
+    color: "AQUA"
+    particle: DRIPPING_WATER
+    sound: BLOCK_WATER_AMBIENT
+    description:
+      - "&bNguyên tố nước - Hồi phục và bền bỉ"
+      - "&7Nước chảy không ngừng, bào mòn vạn vật"
+    attribute:
+      name: "Thủy Tính Nhu Hòa"
+      description: "Giảm 10% sát thương nhận vào. Hồi 2% máu/10 giây."
+      damage-reduction: 0.10
+      regen-percent: 0.02
+      regen-interval: 200  # ticks
+    skill:
+      id: THUY_LONG
+      name: "&bThủy Long Xuất Hải"
+      description: "Triệu hồi rồng nước, phóng thẳng về phía trước 20 block, gây sát thương và ướt kẻ thù."
+      cooldown: 20  # giây
+      damage: 12.0
+      damage-formula: "base + (realm_order * 1.5)"
+      range: 20.0
+      width: 2.0
+      slow-duration: 60   # ticks - làm chậm do ướt
+      slow-amplifier: 1
+      particle: DRIPPING_WATER
+      particle-count: 30
+      sound: ENTITY_GUARDIAN_ATTACK
+      activation: RIGHT_CLICK
+
+  HOA:
+    display-name: "&cHỏa"
+    color: "RED"
+    particle: FLAME
+    sound: BLOCK_FIRE_AMBIENT
+    description:
+      - "&cNguyên tố lửa - Tấn công và thiêu đốt"
+      - "&7Lửa thiêu vạn vật, oán khí xông thiên"
+    attribute:
+      name: "Hỏa Tính Cường Mãnh"
+      description: "Tăng 15% sát thương gây ra. Mỗi đòn đánh có 10% gây Châm Lửa 3 giây."
+      damage-bonus: 0.15
+      ignite-chance: 0.10
+      ignite-duration: 60  # ticks
+    skill:
+      id: HOA_LONG
+      name: "&cHỏa Long Thiêu Thiên"
+      description: "Phun luồng lửa rồng hình quạt rộng 90 độ, thiêu đốt kẻ thù trong 15 block."
+      cooldown: 20
+      damage: 15.0
+      damage-formula: "base + (realm_order * 2.0)"
+      range: 15.0
+      cone-angle: 45.0  # nửa góc
+      burn-duration: 100  # ticks
+      particle: FLAME
+      particle-count: 50
+      sound: ENTITY_BLAZE_SHOOT
+      activation: RIGHT_CLICK
+
+  THO:
+    display-name: "&6Thổ"
+    color: "GOLD"
+    particle: BLOCK_CRACK
+    sound: BLOCK_GRAVEL_BREAK
+    description:
+      - "&6Nguyên tố đất - Phòng thủ và ổn định"
+      - "&7Đất trời bất biến, vạn vật sinh sôi"
+    attribute:
+      name: "Thổ Tính Hậu Trọng"
+      description: "Tăng 20% phòng thủ. Miễn nhiễm knockback."
+      defense-bonus: 0.20
+      knockback-immune: true
+    skill:
+      id: DIA_CHAN
+      name: "&6Địa Chấn Sơn Hà"
+      description: "Giậm mạnh xuống đất, tạo sóng chấn động bán kính 8 block, gây sát thương và hất tung kẻ thù."
+      cooldown: 20
+      damage: 10.0
+      damage-formula: "base + (realm_order * 1.2)"
+      radius: 8.0
+      knockback-strength: 2.5
+      stun-duration: 20  # ticks
+      particle: BLOCK_CRACK
+      particle-block: DIRT
+      particle-count: 80
+      sound: ENTITY_RAVAGER_ROAR
+      activation: RIGHT_CLICK
+
+  SET:
+    display-name: "&eSét"
+    color: "YELLOW"
+    particle: ELECTRIC_SPARK
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    description:
+      - "&eSố mệnh sét - Tốc độ và chí mạng"
+      - "&7Sét đánh không ngừng, tốc độ vô song"
+    attribute:
+      name: "Lôi Tính Tốc Kích"
+      description: "Tăng 10% tốc độ di chuyển và 8% tỷ lệ chí mạng."
+      speed-bonus: 0.10
+      crit-chance-bonus: 0.08
+    skill:
+      id: LOI_DINH
+      name: "&eLôi Đình Vạn Lý"
+      description: "Nhắm vào mục tiêu gần nhất trong 20 block, gọi 3 tia sét đánh liên tiếp."
+      cooldown: 20
+      damage: 20.0
+      damage-formula: "base + (realm_order * 2.5)"
+      range: 20.0
+      bolt-count: 3
+      bolt-delay: 10  # ticks giữa các tia sét
+      stun-duration: 15
+      particle: ELECTRIC_SPARK
+      particle-count: 40
+      sound: ENTITY_LIGHTNING_BOLT_IMPACT
+      activation: RIGHT_CLICK

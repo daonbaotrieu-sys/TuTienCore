@@ -1,0 +1,129 @@
+# TuTienCore - Thông báo Tiếng Việt
+# Hỗ trợ màu Minecraft: &0-&9, &a-&f, &l, &o, &n, &m, &k, &r
+# Hỗ trợ placeholder: {player}, {realm}, {cultivation}, {max}, {race}, {element}
+
+prefix: "&8[&b&lTuTiên&8] &r"
+
+# Chung
+general:
+  no-permission: "&cBạn không có quyền thực hiện hành động này!"
+  player-only: "&cLệnh này chỉ dành cho người chơi!"
+  player-not-found: "&cKhông tìm thấy người chơi &e{player}&c!"
+  invalid-argument: "&cTham số không hợp lệ. Dùng &e/tutien help&c để xem hướng dẫn."
+  reload-success: "&aTuTienCore đã được tải lại thành công!"
+  error: "&cĐã xảy ra lỗi: &e{error}"
+
+# Dữ liệu người chơi
+player:
+  data-loaded: "&aDữ liệu tu tiên của bạn đã được tải thành công!"
+  data-saved: "&aDữ liệu tu tiên đã được lưu lại."
+  not-initialized: "&cDữ liệu chưa được khởi tạo. Vui lòng đợi..."
+
+# Cảnh giới
+realm:
+  current: "&7Cảnh giới hiện tại: &b{realm}"
+  breakthrough-success:
+    - ""
+    - "&6&l✦ ĐỘT PHÁ THÀNH CÔNG ✦"
+    - "&7Bạn đã đột phá lên &b{realm}&7!"
+    - ""
+  breakthrough-failed-cultivation: "&cTu vi chưa đủ! Cần &e{needed} &ctu vi để đột phá {realm}."
+  breakthrough-failed-realm: "&cBạn chưa đủ điều kiện đột phá lên {realm}."
+  breakthrough-cooldown: "&cĐột phá đang hồi chiêu. Còn &e{time} &cgiây."
+  no-next-realm: "&cBạn đã đạt cảnh giới tối đa!"
+  broadcast-breakthrough: "&6{player} &7đã đột phá lên &b{realm}&7! Chúc mừng!"
+
+# Tu luyện
+cultivation:
+  started: "&aBắt đầu tu luyện..."
+  stopped: "&7Dừng tu luyện."
+  gained: "&7+&b{amount} &7Tu Vi"
+  current: "&7Tu Vi: &b{current}&7/&b{max}"
+  full: "&eĐan điền đã đầy! Hãy đột phá để tiếp tục tu luyện."
+  limit-reached: "&cBạn đã đạt giới hạn tu luyện tạm thời. Vui lòng nghỉ ngơi."
+
+# Chủng tộc
+race:
+  current: "&7Chủng tộc: &b{race}"
+  set-success: "&aBạn đã chọn tộc &b{race}&a thành công!"
+  already-selected: "&cBạn đã chọn tộc &b{race}&c rồi!"
+  admin-set: "&aTộc của &e{player} &ađã được đặt thành &b{race}&a."
+
+# Nguyên tố
+element:
+  current: "&7Nguyên tố: &b{element}"
+  set-success: "&aBạn đã chọn nguyên tố &b{element}&a thành công!"
+  already-selected: "&cBạn đã chọn nguyên tố &b{element}&c rồi!"
+  admin-set: "&aNguyên tố của &e{player} &ađã được đặt thành &b{element}&a."
+
+# Kỹ năng
+skill:
+  cooldown: "&cKỹ năng đang hồi chiêu! Còn &e{time} &cgiây."
+  no-mana: "&cKhông đủ linh lực để sử dụng kỹ năng!"
+  realm-required: "&cCần đạt &b{realm} &cđể sử dụng kỹ năng này!"
+  disabled-world: "&cKỹ năng không thể sử dụng trong thế giới này!"
+  activated: "&7Kích hoạt: &b{skill}"
+
+# Vũ khí
+weapon:
+  realm-required: "&cCần đạt &b{realm} &cđể sử dụng vũ khí này!"
+  given: "&aBạn đã nhận được &b{weapon}&a từ admin!"
+  admin-give: "&aDã trao &b{weapon} &acho &e{player}&a."
+
+# Thiên Kiếp
+tribulation:
+  start:
+    - ""
+    - "&5&l⚡ THIÊN KIẾP GIÁNG LÂM ⚡"
+    - "&7Vượt qua {waves} đợt lôi kiếp để phi thăng!"
+    - ""
+  wave-start: "&5⚡ &7Lôi Kiếp Lần &e{wave}/{total} &7bắt đầu!"
+  wave-complete: "&a✓ &7Vượt qua lôi kiếp lần &e{wave}&7 thành công!"
+  success:
+    - ""
+    - "&6&l✦ PHI THĂNG THÀNH CÔNG ✦"
+    - "&7Bạn đã vượt qua Thiên Kiếp và phi thăng lên Tiên Giới!"
+    - ""
+  failed: "&c&l✗ THIÊN KIẾP THẤT BẠI! &c{penalty}"
+  already-active: "&cBạn đang trong quá trình Thiên Kiếp!"
+  not-ready: "&cBạn chưa đủ điều kiện tiến hành Thiên Kiếp!"
+  broadcast: "&5⚡ &e{player} &7đang tiến hành &5Thiên Kiếp&7!"
+  broadcast-success: "&6✦ &e{player} &7đã phi thăng lên &bTiên Giới&7!"
+
+# Tiên Đạo
+immortal:
+  ascended: "&bBạn đã phi thăng lên cõi Tiên!"
+  realm: "&7Tiên Cảnh: &d{realm}"
+
+# Help
+help:
+  header:
+    - ""
+    - "&b&l━━━━━━━━━ TuTienCore Help ━━━━━━━━━"
+    - ""
+  commands:
+    - "&e/tutien &7- Mở giao diện chính"
+    - "&e/tutien info &7- Xem thông tin nhân vật"
+    - "&e/tutien tu-luyen &7- Bắt đầu/dừng tu luyện"
+    - "&e/tutien dut-pha &7- Thực hiện đột phá"
+    - "&e/tutien race &7- Xem thông tin chủng tộc"
+    - "&e/tutien element &7- Xem nguyên tố"
+    - "&e/tutien skill &7- Xem kỹ năng"
+    - ""
+    - "&8Admin: &e/tutienadmin help"
+    - ""
+
+# GUI titles
+gui:
+  main-title: "&b&lTu Tiên - Thông Tin Nhân Vật"
+  realm-title: "&b&lCảnh Giới Tu Tiên"
+  race-title: "&b&lChọn Chủng Tộc"
+  element-title: "&b&lChọn Nguyên Tố"
+  weapon-title: "&b&lVũ Khí Tu Tiên"
+  skill-title: "&b&lKỹ Năng"
+  tribulation-title: "&5&lThiên Kiếp"
+  immortal-title: "&d&lTiên Đạo"
+  close: "&cĐóng"
+  back: "&7← Quay lại"
+  next-page: "&7Trang sau →"
+  prev-page: "&7← Trang trước"

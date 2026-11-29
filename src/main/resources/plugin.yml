@@ -1,0 +1,39 @@
+name: TuTienCore
+version: 1.0.0
+main: vn.kaiz.tutien.TuTienCore
+api-version: '1.21'
+description: Hệ thống Tu Tiên cho server Paper 1.21.1
+authors: [Kaiz]
+website: https://discord.gg/Sn4jpk8BrV
+
+commands:
+  tutien:
+    description: Lệnh chính TuTienCore
+    usage: /tutien [lệnh]
+    permission: tutiencore.use
+    aliases: [tt]
+  tutienadmin:
+    description: Lệnh admin TuTienCore
+    usage: /tutienadmin [lệnh]
+    permission: tutiencore.admin
+    aliases: [tta]
+
+permissions:
+  tutiencore.use:
+    description: Quyền sử dụng lệnh người chơi
+    default: true
+  tutiencore.admin:
+    description: Quyền admin
+    default: op
+  tutiencore.reload:
+    description: Quyền reload plugin
+    default: op
+  tutiencore.race:
+    description: Quyền chọn tộc
+    default: true
+  tutiencore.element:
+    description: Quyền chọn nguyên tố
+    default: true
+  tutiencore.weapons:
+    description: Quyền sử dụng vũ khí đặc biệt
+    default: true
