@@ -155,7 +155,7 @@ public class GuiManager implements Listener {
         for (ElementData elem : plugin.getElementManager().getAll()) {
             if (slot >= 44) break;
             boolean isCurrent = elem.getId().equals(pd.getElementId());
-            Material mat = elem.getIcon() != null ? elem.getIcon() : Material.AMETHYST_SHARD;
+            Material mat = Material.AMETHYST_SHARD;
 
             List<String> lore = new ArrayList<>();
             lore.add("&7" + elem.getDescription());
