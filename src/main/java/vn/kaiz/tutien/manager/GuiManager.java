@@ -203,7 +203,7 @@ public class GuiManager implements Listener {
     @EventHandler
     public void onClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
-        String title = event.getView().title().toString();
+        String title = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().serialize(event.getView().title());
         if (!isTuTienGui(title)) return;
         event.setCancelled(true);
         if (event.getCurrentItem() == null || event.getCurrentItem().getType() == Material.AIR) return;
@@ -225,7 +225,7 @@ public class GuiManager implements Listener {
     @EventHandler
     public void onDrag(InventoryDragEvent event) {
         if (!(event.getWhoClicked() instanceof Player)) return;
-        if (isTuTienGui(event.getView().title().toString())) event.setCancelled(true);
+        String dragTitle = net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().serialize(event.getView().title()); if (isTuTienGui(dragTitle)) event.setCancelled(true);
     }
 
     private void handleMainClick(Player player, int slot) {
