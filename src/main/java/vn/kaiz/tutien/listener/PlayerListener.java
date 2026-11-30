@@ -121,7 +121,7 @@ public class PlayerListener implements Listener {
                         double critMult = race.getCritDamage() > 0 ? race.getCritDamage() : 2.0;
                         dmg *= critMult;
                         attacker.getWorld().spawnParticle(
-                                org.bukkit.Particle.CRIT_MAGIC,
+                                org.bukkit.Particle.ENCHANTED_HIT,
                                 event.getEntity().getLocation().add(0, 1, 0),
                                 20, 0.3, 0.3, 0.3, 0.1);
                     }
