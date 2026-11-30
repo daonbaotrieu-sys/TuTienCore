@@ -2,6 +2,7 @@ package vn.kaiz.tutien.race;
 
 import org.bukkit.Material;
 import java.util.List;
+import java.util.Map;
 
 public class RaceData {
 
@@ -11,7 +12,7 @@ public class RaceData {
     private final Material icon;
     private final List<String> description;
 
-    // Base attribute modifiers
+    // Thuộc tính cơ bản
     private final double maxHealth;
     private final double attackDamage;
     private final double defense;
@@ -21,7 +22,7 @@ public class RaceData {
     private final double manaRegen;
     private final double cooldownReduction;
 
-    // Passive
+    // Nội tại (passive)
     private final String passiveId;
     private final String passiveName;
     private final String passiveDescription;
@@ -33,13 +34,12 @@ public class RaceData {
     private final double elementSkillBonus;
     private final double buffBonus;
     private final double regenPercent;
-    private final int regenInterval;
+    private final int    regenInterval;
     private final double damageReduction;
     private final double thornsChance;
 
-    // Active skill (nullable)
-    private final String activeSkillId;
-    private final int activeSkillCooldown;
+    // Kỹ năng chủ động - lưu toàn bộ params dưới dạng Map
+    private final Map<String, Object> activeSkillParams;
 
     public RaceData(String id, String displayName, String color, Material icon,
                     List<String> description,
@@ -50,7 +50,7 @@ public class RaceData {
                     double dodgeHeal, double lifesteal, double elementSkillBonus,
                     double buffBonus, double regenPercent, int regenInterval,
                     double damageReduction, double thornsChance,
-                    String activeSkillId, int activeSkillCooldown) {
+                    Map<String, Object> activeSkillParams) {
         this.id = id;
         this.displayName = displayName;
         this.color = color;
@@ -78,37 +78,55 @@ public class RaceData {
         this.regenInterval = regenInterval;
         this.damageReduction = damageReduction;
         this.thornsChance = thornsChance;
-        this.activeSkillId = activeSkillId;
-        this.activeSkillCooldown = activeSkillCooldown;
+        this.activeSkillParams = activeSkillParams != null ? activeSkillParams : Map.of();
     }
 
-    public String getId() { return id; }
-    public String getDisplayName() { return displayName; }
-    public String getColor() { return color; }
-    public Material getIcon() { return icon; }
+    // ── Active skill helper ───────────────────────────────────────────────────
+
+    private double getDouble(String key, double def) {
+        Object v = activeSkillParams.get(key);
+        return v instanceof Number n ? n.doubleValue() : def;
+    }
+
+    private int getInt(String key, int def) {
+        Object v = activeSkillParams.get(key);
+        return v instanceof Number n ? n.intValue() : def;
+    }
+
+    public double getActiveParam(String key, double def) { return getDouble(key, def); }
+
+    public String  getActiveSkillId()       { return (String) activeSkillParams.getOrDefault("id", null); }
+    public String  getActiveSkillName()     { return (String) activeSkillParams.getOrDefault("name", "???"); }
+    public String  getActiveSkillDesc()     { return (String) activeSkillParams.getOrDefault("description", ""); }
+    public int     getActiveSkillCooldown() { return getInt("cooldown", 30); }
+
+    // ── Getters ───────────────────────────────────────────────────────────────
+
+    public String  getId()               { return id; }
+    public String  getDisplayName()      { return displayName; }
+    public String  getColor()            { return color; }
+    public Material getIcon()            { return icon; }
     public List<String> getDescription() { return description; }
-    public double getMaxHealth() { return maxHealth; }
-    public double getAttackDamage() { return attackDamage; }
-    public double getDefense() { return defense; }
-    public double getMovementSpeed() { return movementSpeed; }
-    public double getCritChance() { return critChance; }
-    public double getCritDamage() { return critDamage; }
-    public double getManaRegen() { return manaRegen; }
-    public double getCooldownReduction() { return cooldownReduction; }
-    public String getPassiveId() { return passiveId; }
-    public String getPassiveName() { return passiveName; }
-    public String getPassiveDescription() { return passiveDescription; }
-    public double getCultivationBonus() { return cultivationBonus; }
-    public double getDamageBonusPassive() { return damageBonusPassive; }
-    public double getDodgeChance() { return dodgeChance; }
-    public double getDodgeHeal() { return dodgeHeal; }
-    public double getLifesteal() { return lifesteal; }
-    public double getElementSkillBonus() { return elementSkillBonus; }
-    public double getBuffBonus() { return buffBonus; }
-    public double getRegenPercent() { return regenPercent; }
-    public int getRegenInterval() { return regenInterval; }
-    public double getDamageReduction() { return damageReduction; }
-    public double getThornsChance() { return thornsChance; }
-    public String getActiveSkillId() { return activeSkillId; }
-    public int getActiveSkillCooldown() { return activeSkillCooldown; }
+    public double  getMaxHealth()        { return maxHealth; }
+    public double  getAttackDamage()     { return attackDamage; }
+    public double  getDefense()          { return defense; }
+    public double  getMovementSpeed()    { return movementSpeed; }
+    public double  getCritChance()       { return critChance; }
+    public double  getCritDamage()       { return critDamage; }
+    public double  getManaRegen()        { return manaRegen; }
+    public double  getCooldownReduction(){ return cooldownReduction; }
+    public String  getPassiveId()        { return passiveId; }
+    public String  getPassiveName()      { return passiveName; }
+    public String  getPassiveDescription(){ return passiveDescription; }
+    public double  getCultivationBonus() { return cultivationBonus; }
+    public double  getDamageBonusPassive(){ return damageBonusPassive; }
+    public double  getDodgeChance()      { return dodgeChance; }
+    public double  getDodgeHeal()        { return dodgeHeal; }
+    public double  getLifesteal()        { return lifesteal; }
+    public double  getElementSkillBonus(){ return elementSkillBonus; }
+    public double  getBuffBonus()        { return buffBonus; }
+    public double  getRegenPercent()     { return regenPercent; }
+    public int     getRegenInterval()    { return regenInterval; }
+    public double  getDamageReduction()  { return damageReduction; }
+    public double  getThornsChance()     { return thornsChance; }
 }
