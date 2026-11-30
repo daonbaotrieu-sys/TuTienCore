@@ -38,10 +38,10 @@ public class RaceManager {
             try {
                 races.put(id, parseRace(id, s));
             } catch (Exception e) {
-                plugin.getLogger().warning("Lỗi load tộc '" + id + "': " + e.getMessage());
+                plugin.getLogger().warning("Lỗi tải huyết mạch '" + id + "': " + e.getMessage());
             }
         }
-        plugin.getLogger().info("Đã load " + races.size() + " chủng tộc.");
+        plugin.getLogger().info("Đã tải " + races.size() + " huyết mạch.");
     }
 
     private RaceData parseRace(String id, ConfigurationSection s) {
@@ -52,14 +52,14 @@ public class RaceManager {
                 .map(MessageManager::color).toList();
 
         ConfigurationSection attr = s.getConfigurationSection("attributes");
-        double hp   = attr != null ? attr.getDouble("max-health") : 0;
-        double atk  = attr != null ? attr.getDouble("attack-damage") : 0;
-        double def  = attr != null ? attr.getDouble("defense") : 0;
-        double spd  = attr != null ? attr.getDouble("movement-speed") : 0;
-        double crit = attr != null ? attr.getDouble("crit-chance") : 0;
+        double hp    = attr != null ? attr.getDouble("max-health") : 0;
+        double atk   = attr != null ? attr.getDouble("attack-damage") : 0;
+        double def   = attr != null ? attr.getDouble("defense") : 0;
+        double spd   = attr != null ? attr.getDouble("movement-speed") : 0;
+        double crit  = attr != null ? attr.getDouble("crit-chance") : 0;
         double critD = attr != null ? attr.getDouble("crit-damage") : 0;
-        double mana = attr != null ? attr.getDouble("mana-regen") : 1;
-        double cdr  = attr != null ? attr.getDouble("cooldown-reduction") : 0;
+        double mana  = attr != null ? attr.getDouble("mana-regen") : 1;
+        double cdr   = attr != null ? attr.getDouble("cooldown-reduction") : 0;
 
         ConfigurationSection pas = s.getConfigurationSection("passive");
         String passiveId   = pas != null ? pas.getString("id", "") : "";
@@ -77,28 +77,32 @@ public class RaceManager {
         double dmgReduc    = pas != null ? pas.getDouble("damage-reduction") : 0;
         double thorns      = pas != null ? pas.getDouble("thorns-chance") : 0;
 
+        // Tải toàn bộ tham số kỹ năng chủ động vào Map
+        Map<String, Object> activeParams = new HashMap<>();
         ConfigurationSection act = s.getConfigurationSection("active-skill");
-        String activeId  = act != null ? act.getString("id") : null;
-        int activeCd     = act != null ? act.getInt("cooldown", 30) : 30;
+        if (act != null) {
+            for (String key : act.getKeys(false)) {
+                activeParams.put(key, act.get(key));
+            }
+        }
 
         return new RaceData(id, displayName, color, icon, desc,
                 hp, atk, def, spd, crit, critD, mana, cdr,
                 passiveId, passiveName, passiveDesc,
                 cultBonus, dmgBonus, dodge, dodgeHeal, lifesteal, elemBonus,
                 buffBonus, regenPct, regenInterval, dmgReduc, thorns,
-                activeId, activeCd);
+                activeParams);
     }
 
-    // ── Attribute application ─────────────────────────────────────────────────
+    // ── Áp dụng thuộc tính ───────────────────────────────────────────────────
 
     public void applyRaceAttributes(Player player, PlayerData data) {
         removeRaceModifiers(player);
         if (data.getRaceId() == null) return;
         RaceData race = getById(data.getRaceId());
         if (race == null) return;
-
-        addModifier(player, Attribute.MAX_HEALTH, race.getMaxHealth(), AttributeModifier.Operation.ADD_NUMBER);
-        addModifier(player, Attribute.ATTACK_DAMAGE, race.getAttackDamage(), AttributeModifier.Operation.ADD_NUMBER);
+        addModifier(player, Attribute.MAX_HEALTH,     race.getMaxHealth(),     AttributeModifier.Operation.ADD_NUMBER);
+        addModifier(player, Attribute.ATTACK_DAMAGE,  race.getAttackDamage(),  AttributeModifier.Operation.ADD_NUMBER);
         addModifier(player, Attribute.MOVEMENT_SPEED, race.getMovementSpeed(), AttributeModifier.Operation.ADD_NUMBER);
     }
 
@@ -123,10 +127,9 @@ public class RaceManager {
         }
     }
 
-    // ── Queries ───────────────────────────────────────────────────────────────
+    // ── Truy vấn ─────────────────────────────────────────────────────────────
 
     public RaceData getById(String id) { return id != null ? races.get(id) : null; }
-
     public Collection<RaceData> getAll() { return Collections.unmodifiableCollection(races.values()); }
 
     private Material parseMaterial(String name) {
